@@ -307,7 +307,7 @@ if(!linkData.set)linkData.set='normal';
 if(!/^\d{4}-\d{2}-\d{2}$/.test(linkData.date))linkData.date=LIVE?'':DEMO.date;
 const ORIG={...linkData};
 
-const S={step:0,lang:'en',linked:LIVE?!!clean(q.get('artist')):true,d:{},sending:false,sendErr:false};
+const S={step:0,lang:q.get('lang')==='de'?'de':'en',linked:LIVE?!!clean(q.get('artist')):true,d:{},sending:false,sendErr:false};
 const checkSvg=()=>{const n='http://www.w3.org/2000/svg',sv=document.createElementNS(n,'svg');sv.setAttribute('width','12');sv.setAttribute('height','12');sv.setAttribute('viewBox','0 0 12 12');sv.setAttribute('aria-hidden','true');const p=document.createElementNS(n,'path');p.setAttribute('d','M2 6.5l2.5 2.5L10 3.5');p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','1.8');sv.append(p);return sv};
 const L=()=>T[S.lang];
 const f=document.getElementById('form');
@@ -468,7 +468,7 @@ function updateFoot(){const t=L(),p=price();const pr=document.getElementById('pr
 function render(){for(const k in REQ)delete REQ[k];document.documentElement.lang=S.lang;f.replaceChildren(el('div',{class:'fade'},STEPS[S.step]()));updateFoot()}
 function payload(){const c=ctx(),p=price(),pk=PKG.find(x=>x.id===S.d.pkg),inv=pre=>{const g=k=>clean(S.d[pre+k],200);const co=COUNTRIES.find(x=>x[0]===S.d[pre+'country']);return{type:S.d[pre+'type']==='c'?'Company':'Private person',company:g('company'),person:g('person'),name:g('name'),street:g('street'),addr2:g('addr2'),zip:g('zip'),city:g('city'),country:co?co[2]:'',vat:g('vat'),email:g('mail'),tax:tax(pre).label}};
  const split=S.d.b2b==='y'&&S.d.split==='y';
- return{website:(document.getElementById('hp')||{}).value||'',elapsed:Date.now()-T0,lang:S.lang,linked:S.linked,link:ORIG,
+ return{sid:clean(q.get('id'),40),tok:clean(q.get('t'),40),website:(document.getElementById('hp')||{}).value||'',elapsed:Date.now()-T0,lang:S.lang,linked:S.linked,link:ORIG,
   artist:clean(c.artist,120),event:clean(c.event,120),date:clean(c.date,20),floor:clean(c.floor,20),set:c.set==='aln'?'All night long':'Regular',
   b2b:S.d.b2b==='y'?'Yes':'No',partner:clean(S.d.partner,200),package:pk?pk.en[0]:'',price_full:p?p.full:'',discount:S.d.local?'Local/Newcomer -50 %':'',price_net:p?p.net:'',
   formats:[S.d.fh,S.d.fv].filter(Boolean).join(' + '),selection:S.d.sel==='self'?'Artist selects (24 h via Vimeo)':'SONDER selects',wishes:clean(S.d.notes,2000),
@@ -484,7 +484,7 @@ f.addEventListener('submit',e=>e.preventDefault());
 f.addEventListener('change',e=>{if(e.target.name==='ok'&&e.target.value==='n'){const i=document.getElementById('t-artist');if(i){i.focus();i.select()}}});
 
 function seg(id,fn){const s=document.getElementById(id);s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)})}
-seg('segLang',v=>{S.lang=v;render()});
+seg('segLang',v=>{S.lang=v;render()});document.querySelectorAll('#segLang button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.lang));
 render();
 }
 </script>
