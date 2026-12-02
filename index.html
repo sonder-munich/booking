@@ -267,16 +267,16 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink);box
 const PKG=[
  {id:'clips',aln:false,price:300,de:['15 CLIPS','15 Clips für Social Media'],en:['15 CLIPS','15 clips for social media']},
  {id:'yt',aln:false,price:500,de:['YOUTUBE SET + 15 CLIPS','Dein komplettes Set für YouTube + 15 Clips'],en:['YOUTUBE SET + 15 CLIPS','Your full set for YouTube + 15 clips']},
- {id:'alnclips',aln:true,price:400,de:['ALL NIGHT LONG · 15 CLIPS','15 Clips aus der ganzen Nacht'],en:['ALL NIGHT LONG · 15 CLIPS','15 clips from the whole night']},
- {id:'alnyt',aln:true,price:700,de:['ALL NIGHT LONG · YOUTUBE + 30 CLIPS','YouTube Full Set (1–2 h Ausschnitte) + 30 Clips'],en:['ALL NIGHT LONG · YOUTUBE + 30 CLIPS','YouTube full set (1–2 h excerpts) + 30 clips']}
+ {id:'alnclips',aln:true,price:400,de:['ALL NIGHT/DAY LONG · 15 CLIPS','15 Clips aus dem ganzen Set'],en:['ALL NIGHT/DAY LONG · 15 CLIPS','15 clips from the whole set']},
+ {id:'alnyt',aln:true,price:700,de:['ALL NIGHT/DAY LONG · YOUTUBE + 30 CLIPS','YouTube Full Set (1–2 h Ausschnitte) + 30 Clips'],en:['ALL NIGHT/DAY LONG · YOUTUBE + 30 CLIPS','YouTube full set (1–2 h excerpts) + 30 clips']}
 ];
 const FH=['16:9','4:3'],FV=['4:5','9:16'];
 // [Code, DE, EN, EU?]
 const COUNTRIES=[['DE','Deutschland','Germany',1],['AT','Österreich','Austria',1],['CH','Schweiz','Switzerland',0],['NL','Niederlande','Netherlands',1],['BE','Belgien','Belgium',1],['FR','Frankreich','France',1],['IT','Italien','Italy',1],['ES','Spanien','Spain',1],['PL','Polen','Poland',1],['CZ','Tschechien','Czechia',1],['DK','Dänemark','Denmark',1],['SE','Schweden','Sweden',1],['GB','Vereinigtes Königreich','United Kingdom',0],['US','USA','USA',0],['EU','Anderes EU-Land','Other EU country',1],['XX','Anderes Land (nicht EU)','Other country (non-EU)',0]];
 const T={de:{start:"Los geht's",next:'Weiter',send:'Verbindlich buchen',step:'Schritt',of:'von',req:'Dieses Feld muss ausgefüllt werden',net:'netto',none:'Paket wählen',
  hey:'Hey',intro:'Wir zeichnen dein Set mit unserem Multicam-System auf. Wähle dein Paket. Dauert ca. 3 Minuten.',introGen:'Wir zeichnen Sets auf beiden Floors mit unserem Multicam-System auf. Wähle dein Paket. Dauert ca. 3 Minuten.',deadline:'Spätestens 24 Std. vor dem Event buchen.',
- artist:'Artist',ev:'Event',date:'Datum',floor:'Floor',type:'Set',aln:'All Night Long',normal:'Normales Set',normalShort:'Normal',changed:'Geändert, laut Booking',switchTip:'Floor oder Set falsch? Einfach umschalten.',
- s1:'Dein Set',correct:'Stimmen diese Daten?',yes:'Ja, passt',no:'Nein, ich korrigiere oben',editHint:'Korrigiere die Daten direkt im Feld oben.',artistName:'Artist-Name',isAln:'Spielst du All Night Long?',yesAln:'Ja, All Night Long',
+ artist:'Artist',ev:'Event',date:'Datum',floor:'Floor',type:'Set',aln:'All Night/Day Long',normal:'Normales Set',normalShort:'Normal',changed:'Geändert, laut Booking',switchTip:'Floor oder Set falsch? Einfach umschalten.',
+ s1:'Dein Set',correct:'Stimmen diese Daten?',yes:'Ja, passt',no:'Nein, ich korrigiere oben',editHint:'Korrigiere die Daten direkt im Feld oben.',artistName:'Artist-Name',isAln:'Spielst du All Night/Day Long?',yesAln:'Ja, All Night/Day Long',
  b2b:'Spielst du B2B?',noB2b:'Nein',b2bWho:'Mit wem? (Artist-Namen)',s2:'Dein Paket',local:'Ich bin Local (München) oder Newcomer (unter 5.000 Follower auf Instagram)',localHint:'Locals und Newcomer mit unter 5.000 Followern auf Instagram zahlen auf alle Pakete 50 %.',format:'Formate',formatHint:'Wähle bis zu zwei Formate: ein horizontales und ein vertikales.',fmtErr:'Bitte mindestens ein Format wählen',hor:'Horizontal',ver:'Vertikal',
  s3:'Deine Wünsche',sel:'Wer wählt die Clips aus?',sel1:'SONDER wählt die Clips aus',sel2:'Ich wähle selbst (innerhalb 24 Std. nach Link-Versand per Vimeo)',notes:'Individuelle Wünsche? (optional)',
  s4:'Kontakt',contactH:'Artist / Manager für finale Lieferungen, Rückfragen oder den Vimeo-Link',cname:'Name',reach:'E-Mail oder Nummer (WhatsApp)',reachErr:'Bitte E-Mail oder Telefonnummer eintragen',
@@ -285,8 +285,8 @@ const T={de:{start:"Los geht's",next:'Weiter',send:'Verbindlich buchen',step:'Sc
  thanks:'Danke',thx:'Deine Buchung ist bei uns.',sending:'Wird gesendet …',sendErr:'Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib an niklas@mwkultur.de.',see:'Wir sehen uns am',on:'auf dem Floor',demoSent:'Preview: Es wurde nichts gesendet.',restart:'Preview neu starten',invoiceTo:'Rechnung',contact:'Kontakt',selShort:'Clip-Auswahl'},
 en:{start:"Let's go",next:'Next',send:'Book now',step:'Step',of:'of',req:'This field is required',net:'net',none:'Choose package',
  hey:'Hey',intro:'We record your set with our multicam system. Choose your package. Takes about 3 minutes.',introGen:'We record sets on both floors with our multicam system. Choose your package. Takes about 3 minutes.',deadline:'Book at least 24 h before the event.',
- artist:'Artist',ev:'Event',date:'Date',floor:'Floor',type:'Set',aln:'All night long',normal:'Regular set',normalShort:'Regular',changed:'Changed, booking says',switchTip:'Wrong floor or set? Just switch.',
- s1:'Your set',correct:'Is this correct?',yes:'Yes, correct',no:"No, I'll fix it above",editHint:'Correct the details directly in the box above.',artistName:'Artist name',isAln:'Are you playing all night long?',yesAln:'Yes, all night long',
+ artist:'Artist',ev:'Event',date:'Date',floor:'Floor',type:'Set',aln:'All Night/Day Long',normal:'Regular set',normalShort:'Regular',changed:'Changed, booking says',switchTip:'Wrong floor or set? Just switch.',
+ s1:'Your set',correct:'Is this correct?',yes:'Yes, correct',no:"No, I'll fix it above",editHint:'Correct the details directly in the box above.',artistName:'Artist name',isAln:'Are you playing All Night/Day Long?',yesAln:'Yes, All Night/Day Long',
  b2b:'Are you playing B2B?',noB2b:'No',b2bWho:'With whom? (artist names)',s2:'Your package',local:"I'm a local (Munich) or a newcomer (under 5,000 followers on Instagram)",localHint:'Locals and newcomers with under 5,000 followers on Instagram get 50 % off all packages.',format:'Formats',formatHint:'Choose up to two formats: one horizontal and one vertical.',fmtErr:'Please choose at least one format',hor:'Horizontal',ver:'Vertical',
  s3:'Your wishes',sel:'Who selects the clips?',sel1:'SONDER selects the clips',sel2:'I choose myself (within 24 h after the link via Vimeo)',notes:'Individual wishes? (optional)',
  s4:'Contact',contactH:'Artist / manager for final deliveries, questions or the Vimeo link',cname:'Name',reach:'Email or number (WhatsApp)',reachErr:'Please enter an email or phone number',
@@ -299,7 +299,7 @@ const q=new URLSearchParams(location.search);
 const DEMO={event:'SONDER Opening',date:'2027-01-29',floor:'Halle',artist:'Marlon Hoffstadt',set:'normal'};
 const clean=(v,max)=>String(v||'').replace(/[\u0000-\u001f<>]/g,'').slice(0,max||80).trim();
 const LIVE=true;const ENDPOINT='https://script.google.com/macros/s/AKfycbxXqrnihTdn9RJKzI1LaisU7fAvHPDLhbedEM1ZKxaQEJYtn7oYgdyZyGhjj4MjaATG/exec';const T0=Date.now();
-const SETMAP={'normal':'normal','regular':'normal','aln':'aln','all night long':'aln'};
+const SETMAP={'normal':'normal','regular':'normal','aln':'aln','all night long':'aln','all day long':'aln','all night/day long':'aln'};
 const linkData={};for(const k of Object.keys(DEMO))linkData[k]=clean(q.get(k))||(LIVE?'':DEMO[k]);
 linkData.set=SETMAP[String(linkData.set).toLowerCase()]||'';
 if(!['Halle','Club'].includes(linkData.floor))linkData.floor=LIVE?'':'Halle';
@@ -469,7 +469,7 @@ function render(){for(const k in REQ)delete REQ[k];document.documentElement.lang
 function payload(){const c=ctx(),p=price(),pk=PKG.find(x=>x.id===S.d.pkg),inv=pre=>{const g=k=>clean(S.d[pre+k],200);const co=COUNTRIES.find(x=>x[0]===S.d[pre+'country']);return{type:S.d[pre+'type']==='c'?'Company':'Private person',company:g('company'),person:g('person'),name:g('name'),street:g('street'),addr2:g('addr2'),zip:g('zip'),city:g('city'),country:co?co[2]:'',vat:g('vat'),email:g('mail'),tax:tax(pre).label}};
  const split=S.d.b2b==='y'&&S.d.split==='y';
  return{sid:clean(q.get('id'),40),tok:clean(q.get('t'),40),website:(document.getElementById('hp')||{}).value||'',elapsed:Date.now()-T0,lang:S.lang,linked:S.linked,link:ORIG,
-  artist:clean(c.artist,120),event:clean(c.event,120),date:clean(c.date,20),floor:clean(c.floor,20),set:c.set==='aln'?'All night long':'Regular',
+  artist:clean(c.artist,120),event:clean(c.event,120),date:clean(c.date,20),floor:clean(c.floor,20),set:c.set==='aln'?'All Night/Day Long':'Regular',
   b2b:S.d.b2b==='y'?'Yes':'No',partner:clean(S.d.partner,200),package:pk?pk.en[0]:'',price_full:p?p.full:'',discount:S.d.local?'Local/Newcomer -50 %':'',price_net:p?p.net:'',
   formats:[S.d.fh,S.d.fv].filter(Boolean).join(' + '),selection:S.d.sel==='self'?'Artist selects (24 h via Vimeo)':'SONDER selects',wishes:clean(S.d.notes,2000),
   contact_name:clean(S.d.cname,200),contact_reach:clean(S.d.reach,200),split:split?'Yes, 50/50':'No',invoice1:inv('a_'),invoice2:split?inv('b_'):null}}
