@@ -239,7 +239,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink);box
 .rules ul{padding-left:16px;margin:0}.rules li{font-size:14px;color:#3A4147;margin-bottom:6px}
 .privacy{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:32px 0 22px}
 .privacy summary{padding:16px 0;font-size:15px}
-.privacy .pt{padding:0 0 18px}
+.privacy .pt{padding:0 0 18px}.legal{margin:40px 0 0}.legal summary{font-size:13px;color:var(--mute);min-height:40px;padding:12px 0}.legal .pt a{color:inherit}
 /* Mix + ohne Rot */
 :root{--ac:#0B1014;--acText:#0B1014;--err:#F42A00;--errText:#C42100}
 /* Rot NUR für vergessene Pflichtfelder (Fehlerzustand) */
@@ -257,6 +257,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink);box
   <div class="bar"><i id="barFill" style="width:0"></i></div>
   <form id="form" novalidate></form>
   <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <details class="privacy legal" id="imprint"><summary>Impressum</summary><div class="pt"><p><b>MW Kultur Event GmbH</b><br>Am Hochacker 3<br>85630 Grasbrunn</p><p><b>Vertreten durch / Represented by:</b> Patrick Mittermeier</p><p><b>E-Mail:</b> <a href="mailto:info@dna-club.de">info@dna-club.de</a></p><p><b>Handelsregister:</b> Amtsgericht München, HRB 287018<br><b>USt-IdNr. / VAT ID:</b> DE363123372</p><p><b>Zuständige Aufsichtsbehörde:</b> Kreisverwaltungsreferat München, Ruppertstraße 19, 80466 München</p><p><b>Verbraucherstreitbeilegung:</b> Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p></div></details>
 </main>
 <div class="foot"><div class="in">
   <button type="button" class="btn back" id="back">←</button>
@@ -390,7 +391,7 @@ function contactLine(){const de=S.lang==='de';return el('li',{},de?'Bei Fragen g
 function privacy(){const de=S.lang==='de';const P=(b,txt)=>el('p',{},el('b',{},b+' '),txt);
  const M=el('a',{href:'mailto:sebastian@sondermunich.com'},'sebastian@sondermunich.com');
  const body=de?[
-  P('Verantwortlich:','MW Kultur Event GmbH, Am Hochacker 3, 85630 Grasbrunn, vertreten durch Sebastian Ossowski-Pfeiffer. Amtsgericht München HRB 287018, USt-IdNr. DE363123372.'),
+  P('Verantwortlich:','MW Kultur Event GmbH, Am Hochacker 3, 85630 Grasbrunn. Amtsgericht München HRB 287018, USt-IdNr. DE363123372.'),
   P('Welche Daten:','Deine Angaben zu Set und Paket, Kontakt (Name, E-Mail oder Telefonnummer), Rechnungsdaten und die Videoaufnahme deines Sets.'),
   P('Wofür:','Um deine Buchung durchzuführen: Aufnahme, Schnitt, Lieferung der Clips, Veröffentlichung je nach Paket und Rechnung (Art. 6 Abs. 1 lit. b DSGVO). Rechnungsdaten bewahren wir auf, weil das Gesetz es verlangt (Art. 6 Abs. 1 lit. c DSGVO).'),
   P('Veröffentlichung:','Je nach Paket veröffentlichen wir Clips oder dein Set auf den Kanälen von SONDER bei YouTube, Instagram und TikTok.'),
@@ -398,7 +399,7 @@ function privacy(){const de=S.lang==='de';const P=(b,txt)=>el('p',{},el('b',{},b
   P('Wie lange:','Solange wir die Daten für die Buchung und die Veröffentlichung der Videos brauchen. Rechnungsdaten so lange, wie das Gesetz es vorschreibt.'),
   P('Deine Rechte:','Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Datenübertragbarkeit und Beschwerde bei einer Datenschutz-Aufsichtsbehörde (in Bayern: BayLDA).'),
   P('Kontakt Datenschutz:',M)]:[
-  P('Controller:','MW Kultur Event GmbH, Am Hochacker 3, 85630 Grasbrunn, Germany, represented by Sebastian Ossowski-Pfeiffer. Munich Local Court HRB 287018, VAT ID DE363123372.'),
+  P('Controller:','MW Kultur Event GmbH, Am Hochacker 3, 85630 Grasbrunn, Germany. Munich Local Court HRB 287018, VAT ID DE363123372.'),
   P('Data:','Your set and package details, contact (name, email or phone), invoice details and the video recording of your set.'),
   P('Purpose:','To carry out your booking: recording, editing, delivery of clips, publication depending on your package and invoicing (Art. 6(1)(b) GDPR). Invoice data is kept because the law requires it (Art. 6(1)(c) GDPR).'),
   P('Publication:','Depending on your package, we publish clips or your set on SONDER\'s channels on YouTube, Instagram and TikTok.'),
