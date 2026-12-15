@@ -388,23 +388,24 @@ function datePick(id,get,set){const wrap=el('div',{class:'dp'});let view=parseIs
 function contactLine(){const de=S.lang==='de';return el('li',{},de?'Bei Fragen gerne an ':'Questions? Feel free to contact ',el('a',{href:'mailto:niklas@mwkultur.de'},'niklas@mwkultur.de'),de?' oder Instagram: ':' or Instagram: ',el('a',{href:'https://www.instagram.com/niklasunt/',target:'_blank',rel:'noopener noreferrer'},'@niklasunt'))}
 
 function privacy(){const de=S.lang==='de';const P=(b,txt)=>el('p',{},el('b',{},b+' '),txt);
+ const M=el('a',{href:'mailto:sebastian@sondermunich.com'},'sebastian@sondermunich.com');
  const body=de?[
-  el('span',{class:'draft'},'ENTWURF – vor Livegang prüfen lassen'),
-  P('Verantwortlich:','Betreiber des SONDER (Name, Anschrift und E-Mail werden ergänzt).'),
-  P('Welche Daten:','Deine Angaben zu Set und Paket, Kontakt (Name, E-Mail oder Telefonnummer), Rechnungsdaten sowie die Videoaufnahme deines Sets.'),
-  P('Wofür:','Um deine Buchung durchzuführen: Aufnahme, Schnitt, Lieferung der Clips und Rechnung (Art. 6 Abs. 1 lit. b DSGVO). Rechnungsdaten bewahren wir auf, weil das Gesetz es verlangt (Art. 6 Abs. 1 lit. c DSGVO).'),
-  P('Wer die Daten erhält:','Unser Formular-Anbieter (Tally, Server in der EU), Vimeo für die Auswahl und Lieferung der Clips (dabei können Daten in die USA übertragen werden) und unsere Buchhaltung bzw. Steuerberatung.'),
-  P('Wie lange:','Formulardaten löschen wir 6 Monate nach Abschluss der Buchung. Rechnungsdaten nach Ablauf der gesetzlichen Aufbewahrungsfristen.'),
+  P('Verantwortlich:','MW Kultur Event GmbH, Am Hochacker 3, 85630 Grasbrunn, vertreten durch Sebastian Ossowski-Pfeiffer. Amtsgericht München HRB 287018, USt-IdNr. DE363123372.'),
+  P('Welche Daten:','Deine Angaben zu Set und Paket, Kontakt (Name, E-Mail oder Telefonnummer), Rechnungsdaten und die Videoaufnahme deines Sets.'),
+  P('Wofür:','Um deine Buchung durchzuführen: Aufnahme, Schnitt, Lieferung der Clips, Veröffentlichung je nach Paket und Rechnung (Art. 6 Abs. 1 lit. b DSGVO). Rechnungsdaten bewahren wir auf, weil das Gesetz es verlangt (Art. 6 Abs. 1 lit. c DSGVO).'),
+  P('Veröffentlichung:','Je nach Paket veröffentlichen wir Clips oder dein Set auf den Kanälen von SONDER bei YouTube, Instagram und TikTok.'),
+  P('Dienste:','Diese Seite liegt bei GitHub Pages (GitHub Inc., USA). Deine Angaben speichern wir in Google Workspace (Google Ireland Ltd.). Für die Auswahl und Lieferung der Clips nutzen wir Vimeo (Vimeo.com Inc., USA). Bei Anbietern in den USA können Daten dorthin übertragen werden, auf Grundlage des EU-US Data Privacy Framework bzw. von EU-Standardvertragsklauseln.'),
+  P('Wie lange:','Solange wir die Daten für die Buchung und die Veröffentlichung der Videos brauchen. Rechnungsdaten so lange, wie das Gesetz es vorschreibt.'),
   P('Deine Rechte:','Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Datenübertragbarkeit und Beschwerde bei einer Datenschutz-Aufsichtsbehörde (in Bayern: BayLDA).'),
-  P('Kontakt:','niklas@mwkultur.de')]:[
-  el('span',{class:'draft'},'DRAFT – to be reviewed before launch'),
-  P('Controller:','Operator of SONDER (name, address and email to be added).'),
+  P('Kontakt Datenschutz:',M)]:[
+  P('Controller:','MW Kultur Event GmbH, Am Hochacker 3, 85630 Grasbrunn, Germany, represented by Sebastian Ossowski-Pfeiffer. Munich Local Court HRB 287018, VAT ID DE363123372.'),
   P('Data:','Your set and package details, contact (name, email or phone), invoice details and the video recording of your set.'),
-  P('Purpose:','To carry out your booking: recording, editing, delivery of clips and invoicing (Art. 6(1)(b) GDPR). Invoice data is kept because the law requires it (Art. 6(1)(c) GDPR).'),
-  P('Recipients:','Our form provider (Tally, servers in the EU), Vimeo for clip selection and delivery (data may be transferred to the USA), and our accounting / tax advisor.'),
-  P('Retention:','Form data is deleted 6 months after the booking is completed. Invoice data after the statutory retention periods.'),
-  P('Your rights:','Access, rectification, erasure, restriction, objection, data portability and complaint to a data protection authority.'),
-  P('Contact:','niklas@mwkultur.de')];
+  P('Purpose:','To carry out your booking: recording, editing, delivery of clips, publication depending on your package and invoicing (Art. 6(1)(b) GDPR). Invoice data is kept because the law requires it (Art. 6(1)(c) GDPR).'),
+  P('Publication:','Depending on your package, we publish clips or your set on SONDER\'s channels on YouTube, Instagram and TikTok.'),
+  P('Services:','This page is hosted on GitHub Pages (GitHub Inc., USA). Your details are stored in Google Workspace (Google Ireland Ltd.). We use Vimeo (Vimeo.com Inc., USA) for clip selection and delivery. With US providers, data may be transferred to the USA, based on the EU-US Data Privacy Framework or EU standard contractual clauses.'),
+  P('Retention:','As long as we need the data for your booking and the publication of the videos. Invoice data as long as the law requires.'),
+  P('Your rights:','Access, rectification, erasure, restriction, objection, data portability and complaint to a data protection authority (in Bavaria: BayLDA).'),
+  P('Privacy contact:',M)];
  return el('details',{class:'privacy'},el('summary',{},L().privH),el('div',{class:'pt'},body))}
 
 function invoice(pre){const t=L(),out=[];
