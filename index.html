@@ -248,6 +248,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink);box
 .err{color:var(--errText);font-weight:500}
 .sum td:first-child,.sum tr.tot td:first-child{font:400 13px/1.7 var(--meta);letter-spacing:0;text-transform:none;color:var(--mute)}
 .sum tr.tot td:first-child{color:var(--ink);font-weight:500}
+.locwrap{display:block}.lochint{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -265,10 +266,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink);box
 <script>
 {
 const PKG=[
- {id:'clips',aln:false,price:300,de:['15 CLIPS','15 Clips für Social Media'],en:['15 CLIPS','15 clips for social media']},
- {id:'yt',aln:false,price:500,de:['YOUTUBE SET + 15 CLIPS','Dein komplettes Set für YouTube + 15 Clips'],en:['YOUTUBE SET + 15 CLIPS','Your full set for YouTube + 15 clips']},
- {id:'alnclips',aln:true,price:400,de:['ALL NIGHT/DAY LONG · 15 CLIPS','15 Clips aus dem ganzen Set'],en:['ALL NIGHT/DAY LONG · 15 CLIPS','15 clips from the whole set']},
- {id:'alnyt',aln:true,price:700,de:['ALL NIGHT/DAY LONG · YOUTUBE + 30 CLIPS','YouTube Full Set (1–2 h Ausschnitte) + 30 Clips'],en:['ALL NIGHT/DAY LONG · YOUTUBE + 30 CLIPS','YouTube full set (1–2 h excerpts) + 30 clips']}
+ {id:'clips',aln:false,price:300,local:100,de:['15 CLIPS','15 Clips für Social Media'],en:['15 CLIPS','15 clips for social media']},
+ {id:'yt',aln:false,price:500,local:250,de:['15 CLIPS + YOUTUBE','Dein komplettes Set für YouTube + 15 Clips'],en:['15 CLIPS + YOUTUBE','Your full set for YouTube + 15 clips']},
+ {id:'collab',aln:false,price:300,was:500,de:['15 CLIPS + YOUTUBE (POSTING IN COLLABORATION WITH SONDER)','Dein komplettes Set auf YouTube als Collab mit SONDER + 15 Clips'],en:['15 CLIPS + YOUTUBE (POSTING IN COLLABORATION WITH SONDER)','Your full set on YouTube as a collab with SONDER + 15 clips']},
+ {id:'alnclips',aln:true,price:400,de:['ALL NIGHT/DAY LONG · 30 CLIPS','30 Clips aus dem ganzen Set'],en:['ALL NIGHT/DAY LONG · 30 CLIPS','30 clips from the whole set']},
+ {id:'alnyt',aln:true,price:600,de:['ALL NIGHT/DAY LONG · 30 CLIPS · YOUTUBE','YouTube Full Set (1–2 h Ausschnitte) + 30 Clips'],en:['ALL NIGHT/DAY LONG · 30 CLIPS · YOUTUBE','YouTube full set (1–2 h excerpts) + 30 clips']},
+ {id:'alncollab',aln:true,price:400,was:600,de:['ALL NIGHT/DAY LONG · 30 CLIPS · YOUTUBE (POSTING IN COLLABORATION WITH SONDER)','YouTube Full Set (1–2 h Ausschnitte) als Collab mit SONDER + 30 Clips'],en:['ALL NIGHT/DAY LONG · 30 CLIPS · YOUTUBE (POSTING IN COLLABORATION WITH SONDER)','YouTube full set (1–2 h excerpts) as a collab with SONDER + 30 clips']}
 ];
 const FH=['16:9','4:3'],FV=['4:5','9:16'];
 // [Code, DE, EN, EU?]
@@ -277,7 +280,7 @@ const T={de:{start:"Los geht's",next:'Weiter',send:'Verbindlich buchen',step:'Sc
  hey:'Hey',intro:'Wir zeichnen dein Set mit unserem Multicam-System auf. Wähle dein Paket. Dauert ca. 3 Minuten.',introGen:'Wir zeichnen Sets auf beiden Floors mit unserem Multicam-System auf. Wähle dein Paket. Dauert ca. 3 Minuten.',deadline:'Spätestens 24 Std. vor dem Event buchen.',
  artist:'Artist',ev:'Event',date:'Datum',floor:'Floor',type:'Set',aln:'All Night/Day Long',normal:'Normales Set',normalShort:'Normal',changed:'Geändert, laut Booking',switchTip:'Floor oder Set falsch? Einfach umschalten.',
  s1:'Dein Set',correct:'Stimmen diese Daten?',yes:'Ja, passt',no:'Nein, ich korrigiere oben',editHint:'Korrigiere die Daten direkt im Feld oben.',artistName:'Artist-Name',isAln:'Spielst du All Night/Day Long?',yesAln:'Ja, All Night/Day Long',
- b2b:'Spielst du B2B?',noB2b:'Nein',b2bWho:'Mit wem? (Artist-Namen)',s2:'Dein Paket',local:'Ich bin Local (München) oder Newcomer (unter 5.000 Follower auf Instagram)',localHint:'Locals und Newcomer mit unter 5.000 Followern auf Instagram zahlen auf alle Pakete 50 %.',format:'Formate',formatHint:'Wähle bis zu zwei Formate: ein horizontales und ein vertikales.',fmtErr:'Bitte mindestens ein Format wählen',hor:'Horizontal',ver:'Vertikal',
+ b2b:'Spielst du B2B?',noB2b:'Nein',b2bWho:'Mit wem? (Artist-Namen)',s2:'Dein Paket',local:'Ich bin Local (München) oder Newcomer (unter 5.000 Follower auf Instagram)',localShort:'Local',localBtn:'Ich bin Local oder Newcomer',localHint:'Local = München, Newcomer = unter 5.000 Follower auf Instagram. Ihr zahlt 100 € für Clips und 250 € für Clips + YouTube.',format:'Formate',formatHint:'Wähle bis zu zwei Formate: ein horizontales und ein vertikales.',fmtErr:'Bitte mindestens ein Format wählen',hor:'Horizontal',ver:'Vertikal',
  s3:'Deine Wünsche',sel:'Wer wählt die Clips aus?',sel1:'SONDER wählt die Clips aus',sel2:'Ich wähle selbst (innerhalb 24 Std. nach Link-Versand per Vimeo)',notes:'Individuelle Wünsche? (optional)',
  s4:'Kontakt',contactH:'Artist / Manager für finale Lieferungen, Rückfragen oder den Vimeo-Link',cname:'Name',reach:'E-Mail oder Nummer (WhatsApp)',reachErr:'Bitte E-Mail oder Telefonnummer eintragen',
  s5:'Rechnung',to2:'Rechnung an',priv:'Privatperson',comp:'Firma (Agentur, Label, Management)',name:'Vor- und Nachname',company:'Firmenname',person:'Ansprechperson (optional)',street:'Straße & Hausnummer',addr2:'Adresszusatz (optional)',zip:'PLZ',city:'Ort',country:'Land',choose:'Bitte wählen',vatReq:'USt-IdNr. (für Reverse Charge)',vatOpt:'USt-IdNr. (optional)',taxNo:'Steuer- oder Firmennummer (optional)',vatHint:'z. B. ATU12345678',imail:'Rechnung per E-Mail an',mailErr:'Bitte gültige E-Mail eintragen',ref:'Referenz / Bestellnummer (optional)',split:'Rechnung mit B2B-Partner 50/50 teilen?',splitY:'Ja, 50/50',split2:'Zweite Rechnung (B2B-Partner)',
@@ -287,7 +290,7 @@ en:{start:"Let's go",next:'Next',send:'Book now',step:'Step',of:'of',req:'This f
  hey:'Hey',intro:'We record your set with our multicam system. Choose your package. Takes about 3 minutes.',introGen:'We record sets on both floors with our multicam system. Choose your package. Takes about 3 minutes.',deadline:'Book at least 24 h before the event.',
  artist:'Artist',ev:'Event',date:'Date',floor:'Floor',type:'Set',aln:'All Night/Day Long',normal:'Regular set',normalShort:'Regular',changed:'Changed, booking says',switchTip:'Wrong floor or set? Just switch.',
  s1:'Your set',correct:'Is this correct?',yes:'Yes, correct',no:"No, I'll fix it above",editHint:'Correct the details directly in the box above.',artistName:'Artist name',isAln:'Are you playing All Night/Day Long?',yesAln:'Yes, All Night/Day Long',
- b2b:'Are you playing B2B?',noB2b:'No',b2bWho:'With whom? (artist names)',s2:'Your package',local:"I'm a local (Munich) or a newcomer (under 5,000 followers on Instagram)",localHint:'Locals and newcomers with under 5,000 followers on Instagram get 50 % off all packages.',format:'Formats',formatHint:'Choose up to two formats: one horizontal and one vertical.',fmtErr:'Please choose at least one format',hor:'Horizontal',ver:'Vertical',
+ b2b:'Are you playing B2B?',noB2b:'No',b2bWho:'With whom? (artist names)',s2:'Your package',local:"I'm a local (Munich) or a newcomer (under 5,000 followers on Instagram)",localShort:'Local',localBtn:"I'm a local or newcomer",localHint:'Local = Munich, newcomer = under 5,000 followers on Instagram. You pay 100 € for clips and 250 € for clips + YouTube.',format:'Formats',formatHint:'Choose up to two formats: one horizontal and one vertical.',fmtErr:'Please choose at least one format',hor:'Horizontal',ver:'Vertical',
  s3:'Your wishes',sel:'Who selects the clips?',sel1:'SONDER selects the clips',sel2:'I choose myself (within 24 h after the link via Vimeo)',notes:'Individual wishes? (optional)',
  s4:'Contact',contactH:'Artist / manager for final deliveries, questions or the Vimeo link',cname:'Name',reach:'Email or number (WhatsApp)',reachErr:'Please enter an email or phone number',
  s5:'Invoice',to2:'Invoice to',priv:'Private person',comp:'Company (agency, label, management)',name:'First and last name',company:'Company name',person:'Contact person (optional)',street:'Street & number',addr2:'Address line 2 (optional)',zip:'ZIP',city:'City',country:'Country',choose:'Please choose',vatReq:'VAT ID (for reverse charge)',vatOpt:'VAT ID (optional)',taxNo:'Tax or company number (optional)',vatHint:'e.g. ATU12345678',imail:'Send invoice to (email)',mailErr:'Please enter a valid email',ref:'Reference / PO number (optional)',split:'Split invoice 50/50 with B2B partner?',splitY:'Yes, 50/50',split2:'Second invoice (B2B partner)',
@@ -319,7 +322,10 @@ const fmtDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${m[
 const eur=n=>(Math.round(n*100)/100).toLocaleString(S.lang==='de'?'de-DE':'en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
 const isMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v||'');
 const isPhone=v=>/^\+?[0-9][0-9 ()\/-]{5,}$/.test((v||'').trim());
-function price(){const p=PKG.find(x=>x.id===S.d.pkg);if(!p)return null;return{net:S.d.local?p.price/2:p.price,full:p.price}}
+const locOn=()=>!!S.d.local&&!isAln();
+const pNet=p=>locOn()&&p.local!=null?p.local:p.price, pWas=p=>locOn()&&p.local!=null?p.price:(p.was||null);
+const discOf=p=>locOn()&&p.local!=null?'Local/Newcomer':(p.was?'Collab with SONDER':'');
+function price(){const p=PKG.find(x=>x.id===S.d.pkg);if(!p)return null;return{net:pNet(p),full:pWas(p)||p.price,disc:discOf(p)}}
 function tax(pre){const c=COUNTRIES.find(x=>x[0]===S.d[pre+'country']);if(!c)return{rate:.19,label:L().vat19};const comp=S.d[pre+'type']==='c';
  if(c[0]==='DE')return{rate:.19,label:L().vat19};
  if(c[3])return comp&&String(S.d[pre+'vat']||'').trim()?{rate:0,label:L().rc}:{rate:.19,label:L().vat19};
@@ -339,7 +345,8 @@ function choice(key,label,opts,o={}){const box=el('div',{class:'opts',role:'radi
 function check(key,label,o={}){const on=!!S.d[key];const inp=el('input',{type:'checkbox',checked:on});const lab=el('label',{class:'opt cb'+(on?' on':'')},inp,el('span',{class:'dot'}),el('span',{},label,o.sub?[el('br'),el('span',{class:'mute small'},o.sub)]:null));
  inp.addEventListener('change',()=>{S.d[key]=inp.checked;lab.classList.toggle('on',inp.checked);clearErr(key);if(o.rerender)render();else updateFoot()});if(o.req)need(key,()=>!!S.d[key]);return field(key,'',lab,o)}
 
-function ticket(){const c=ctx(),t=L(),edit=S.linked&&S.d.ok==='n';
+function localBtn(){const t=L(),on=!!S.d.local;return el('div',{class:'locwrap'},el('div',{class:'sw loc'},el('button',{type:'button',role:'checkbox','aria-checked':on?'true':'false',onclick:()=>{S.d.local=!on;render()}},checkSvg(),t.localBtn)),el('p',{class:'lochint'},t.localHint))}
+function ticket(withLocal){const c=ctx(),t=L(),edit=S.linked&&S.d.ok==='n';
  const row=(k,label,val,input)=>[el('dt',{},label),el('dd',{},edit&&input?input:val)];
  const inp=(k,type)=>{const i=el('input',{type,class:'edit',id:'t-'+k,value:S.d.fix[k]||'',maxlength:80,'aria-label':k});i.addEventListener('input',()=>{S.d.fix[k]=i.value});return i};
  const sel=(k,opts)=>{const s=el('select',{class:'edit','aria-label':k},opts.map(([v,tt])=>el('option',{value:v,selected:S.d.fix[k]===v},tt)));s.addEventListener('change',()=>{S.d.fix[k]=s.value;if(k==='set')S.d.pkg=''});return s};
@@ -350,6 +357,7 @@ function ticket(){const c=ctx(),t=L(),edit=S.linked&&S.d.ok==='n';
   row('date',t.date,fmtDate(c.date),edit&&datePick('t-date',()=>S.d.fix.date,v=>{S.d.fix.date=v})),
   row('floor',t.floor,toggle('floor',t.floor,[['Halle','Halle'],['Club','Club']])),
   row('set',t.type,toggle('set',t.type,[['normal',t.normalShort],['aln',t.aln]])),
+  withLocal&&c.set!=='aln'?row('local',t.localShort,localBtn()):null,
   el('p',{class:'tip'},t.switchTip)),
   edit?el('p',{class:'err',style:'display:none',id:'fixErr'},t.req):null)}
 
@@ -416,22 +424,22 @@ const recipient=pre=>S.d[pre+'type']==='c'?S.d[pre+'company']:S.d[pre+'name'];
 const STEPS=[
  ()=>{const c=ctx(),t=L();return[el('div',{class:'step-no'},'MULTICAM RECORDING'),el('h1',{},S.linked?`${t.hey} ${c.artist}`:'SONDER'),el('p',{},S.linked?t.intro:t.introGen),el('div',{class:'notice',role:'note'},clockIcon(),el('span',{},t.deadline)),S.linked?ticket():null]},
  ()=>{const t=L(),out=[el('div',{class:'step-no'},'01'),el('h2',{},t.s1)];
-  if(S.linked){out.push(ticket(),choice('ok',t.correct,[{v:'y',t:t.yes},{v:'n',t:t.no}],{req:true,rerender:true,onpick:v=>{if(v==='n'&&!S.d.fix)S.d.fix={...linkData}}}));
+  if(S.linked){out.push(ticket(true),choice('ok',t.correct,[{v:'y',t:t.yes},{v:'n',t:t.no}],{req:true,rerender:true,onpick:v=>{if(v==='n'&&!S.d.fix)S.d.fix={...linkData}}}));
    if(S.d.ok==='n'){out.push(el('p',{class:'hint'},t.editHint));need('fix',()=>{const x=S.d.fix||{};return !!(String(x.artist||'').trim()&&String(x.event||'').trim()&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||''))})}}
   else{out.push(text('artist',t.artistName,{req:true}),(need('date'),field('date',t.date,datePick('i-date',()=>S.d.date,v=>{S.d.date=v;clearErr('date')}),{req:true})),
    choice('floor',t.floor,[{v:'Halle',t:'Halle'},{v:'Club',t:'Club'}],{req:true}),
-   choice('set',t.isAln,[{v:'normal',t:t.noB2b},{v:'aln',t:t.yesAln}],{req:true,rerender:true}))}
+   choice('set',t.isAln,[{v:'normal',t:t.noB2b},{v:'aln',t:t.yesAln}],{req:true,rerender:true}));
+   if(S.d.set==='normal')out.push(el('div',{class:'local'},check('local',t.local,{sub:t.localHint,rerender:true})))}
   out.push(choice('b2b',t.b2b,[{v:'n',t:t.noB2b},{v:'y',t:'B2B'}],{req:true,rerender:true}));
   if(S.d.b2b==='y')out.push(text('partner',t.b2bWho,{req:true}));
   return out},
  ()=>{const t=L(),list=PKG.filter(p=>p.aln===isAln());if(S.d.pkg&&!list.some(p=>p.id===S.d.pkg))S.d.pkg='';
-  const opts=list.map(p=>{const [n,d]=p[S.lang],loc=!!S.d.local;return{v:p.id,node:el('span',{class:'pkg'},el('b',{},n),el('span',{class:'pr'},loc?el('s',{},eur(p.price)):null,eur(loc?p.price/2:p.price)),el('span',{class:'d'},d,loc?el('span',{class:'tag'},'LOCAL −50 %'):null))}});
+  const opts=list.map(p=>{const [n,d]=p[S.lang],w=pWas(p),loc=locOn()&&p.local!=null;return{v:p.id,node:el('span',{class:'pkg'},el('b',{},n),el('span',{class:'pr'},w?el('s',{},eur(w)):null,eur(pNet(p))),el('span',{class:'d'},d,loc?el('span',{class:'tag'},'LOCAL/NEWCOMER'):null))}});
   const chip=(v,key)=>{const on=S.d[key]===v;const inp=el('input',{type:'checkbox',checked:on,'aria-label':v});const lab=el('label',{class:'opt'+(on?' on':'')},inp,el('span',{class:'dot'}),el('span',{},v));
    inp.addEventListener('change',()=>{S.d[key]=inp.checked?v:'';clearErr('fmt');render()});return lab};
   need('fmt',()=>!!(S.d.fh||S.d.fv));
   return[el('div',{class:'step-no'},'02'),el('h2',{},t.s2),choice('pkg',t.s2,opts,{req:true,rerender:true,noLabel:true}),
-   field('fmt',t.format,el('div',{},el('div',{class:'grp'},t.hor),el('div',{class:'opts chips'},FH.map(v=>chip(v,'fh'))),el('div',{class:'grp'},t.ver),el('div',{class:'opts chips'},FV.map(v=>chip(v,'fv')))),{req:true,hint:t.formatHint,errText:t.fmtErr}),
-   el('div',{class:'local'},check('local',t.local,{sub:t.localHint,rerender:true}))]},
+   field('fmt',t.format,el('div',{},el('div',{class:'grp'},t.hor),el('div',{class:'opts chips'},FH.map(v=>chip(v,'fh'))),el('div',{class:'grp'},t.ver),el('div',{class:'opts chips'},FV.map(v=>chip(v,'fv')))),{req:true,hint:t.formatHint,errText:t.fmtErr})]},
  ()=>{const t=L();return[el('div',{class:'step-no'},'03'),el('h2',{},t.s3),choice('sel',t.sel,[{v:'sonder',t:t.sel1},{v:'self',t:t.sel2}],{req:true}),area('notes',t.notes)]},
  ()=>{const t=L();return[el('div',{class:'step-no'},'04'),el('h2',{},t.s4),
   el('div',{class:'sub'},t.contactH),text('cname',t.cname,{req:true,ac:'name'}),
@@ -442,7 +450,7 @@ const STEPS=[
   return out},
  ()=>{const t=L(),c=ctx(),p=price(),pk=PKG.find(x=>x.id===S.d.pkg);need('agree',()=>!!S.d.agree);
   const split=S.d.split==='y',parts=split?['a_','b_']:['a_'];
-  const rows=[[t.artist,c.artist+(S.d.b2b==='y'&&S.d.partner?` B2B ${S.d.partner}`:'')],[t.ev,c.event],[t.date,fmtDate(c.date)],[t.floor,c.floor],[t.pkg,pk?pk[S.lang][0]+(S.d.local?' · LOCAL/NEWCOMER −50 %':''):'–'],[t.fmt,[S.d.fh,S.d.fv].filter(Boolean).join(' + ')||'–'],[t.selShort,S.d.sel==='self'?t.sel2:t.sel1],[t.contact,`${S.d.cname||''} · ${S.d.reach||''}`]];
+  const rows=[[t.artist,c.artist+(S.d.b2b==='y'&&S.d.partner?` B2B ${S.d.partner}`:'')],[t.ev,c.event],[t.date,fmtDate(c.date)],[t.floor,c.floor],[t.pkg,pk?pk[S.lang][0]+(p&&p.disc==='Local/Newcomer'?' · LOCAL/NEWCOMER':''):'–'],[t.fmt,[S.d.fh,S.d.fv].filter(Boolean).join(' + ')||'–'],[t.selShort,S.d.sel==='self'?t.sel2:t.sel1],[t.contact,`${S.d.cname||''} · ${S.d.reach||''}`]];
   const inv=parts.map(pre=>{const tx=tax(pre),net=p?(split?p.net/2:p.net):0;return el('tr',{class:'tot'},el('td',{},`${t.invoiceTo}${split?' '+(pre==='a_'?'1':'2'):''}`),el('td',{},recipient(pre)||'–',el('br'),p?[`${eur(net)} ${t.net}`,el('br'),el('span',{class:'mute small'},`${tx.label} · ${eur(net*(1+tx.rate))} ${t.gross}`)]:null))});
   return[el('div',{class:'step-no'},'06'),el('h2',{},t.s6),el('table',{class:'sum'},el('tbody',{},rows.map(([a,b])=>el('tr',{},el('td',{},a),el('td',{},b||'–'))),inv)),
    el('div',{class:'rules'},el('b',{},t.evening),el('ul',{},el('li',{},t.r1),el('li',{},t.r2),el('li',{},contactLine()))),
@@ -459,7 +467,7 @@ function validate(){let first=null;for(const [k,test] of REQ[S.step]||[]){const 
 
 function updateFoot(){const t=L(),p=price();const pr=document.getElementById('price');pr.replaceChildren();
  if(S.step===0||S.step>LAST)pr.append(el('span',{},'SONDER · Werksviertel München'));
- else if(p)pr.append(el('b',{},eur(p.net)),el('span',{},`${t.net}${S.d.local?' · LOCAL/NEWCOMER −50 %':''}`));else pr.append(el('span',{},t.none));
+ else if(p)pr.append(el('b',{},eur(p.net)),el('span',{},`${t.net}${p.disc==='Local/Newcomer'?' · LOCAL/NEWCOMER':''}`));else pr.append(el('span',{},t.none));
  const nx=document.getElementById('next');nx.textContent=S.sending?t.sending:S.step===0?t.start:S.step===LAST?t.send:t.next;nx.disabled=!!S.sending;nx.hidden=S.step>LAST;
  document.getElementById('back').hidden=S.step===0||S.step>LAST;
  document.getElementById('stepLabel').textContent=S.step>0&&S.step<=LAST?`${t.step} ${S.step} ${t.of} ${LAST}`:'';
@@ -470,7 +478,7 @@ function payload(){const c=ctx(),p=price(),pk=PKG.find(x=>x.id===S.d.pkg),inv=pr
  const split=S.d.b2b==='y'&&S.d.split==='y';
  return{sid:clean(q.get('id'),40),tok:clean(q.get('t'),40),website:(document.getElementById('hp')||{}).value||'',elapsed:Date.now()-T0,lang:S.lang,linked:S.linked,link:ORIG,
   artist:clean(c.artist,120),event:clean(c.event,120),date:clean(c.date,20),floor:clean(c.floor,20),set:c.set==='aln'?'All Night/Day Long':'Regular',
-  b2b:S.d.b2b==='y'?'Yes':'No',partner:clean(S.d.partner,200),package:pk?pk.en[0]:'',price_full:p?p.full:'',discount:S.d.local?'Local/Newcomer -50 %':'',price_net:p?p.net:'',
+  b2b:S.d.b2b==='y'?'Yes':'No',partner:clean(S.d.partner,200),package:pk?pk.en[0]:'',price_full:p?p.full:'',discount:p?p.disc:'',price_net:p?p.net:'',
   formats:[S.d.fh,S.d.fv].filter(Boolean).join(' + '),selection:S.d.sel==='self'?'Artist selects (24 h via Vimeo)':'SONDER selects',wishes:clean(S.d.notes,2000),
   contact_name:clean(S.d.cname,200),contact_reach:clean(S.d.reach,200),split:split?'Yes, 50/50':'No',invoice1:inv('a_'),invoice2:split?inv('b_'):null}}
 async function send(){try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(payload())});const j=await r.json();return !!(j&&j.ok)}catch(e){return false}}
